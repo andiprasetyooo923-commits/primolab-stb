@@ -41,7 +41,7 @@ ssh root@IP_STB
 ### Langkah 2: Clone Repositori
 Unduh repositori ini ke STB dan masuk ke foldernya:
 ```bash
-https://github.com/andiprasetyooo923-commits/primolab-stb.git
+git clone https://github.com/andiprasetyooo923-commits/primolab-stb.git
 cd primolab-stb
 ```
 *(Jika `git` belum terpasang di STB, jalankan `apt update && apt install -y git` terlebih dahulu.)*
