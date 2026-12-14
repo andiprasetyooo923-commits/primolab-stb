@@ -1,94 +1,94 @@
 # PRIMOLAB Verus ARM Miner
-### STB Armbian / Debian ARM64
+### Armbian / Debian ARM64 STB
 
-PRIMOLAB Verus ARM Miner adalah paket instalasi dan pengelolaan miner VerusCoin (VRSC) untuk perangkat STB berbasis Armbian / Debian ARM64 (`aarch64`).
+PRIMOLAB Verus ARM Miner is an installation and management package for the VerusCoin (VRSC) miner designed for set-top box (STB) devices running Armbian / Debian ARM64 (`aarch64`).
 
-Proyek ini menggunakan PRIMO ARM Miner dengan sistem pengelolaan berbasis Bash. File program disimpan dalam format Base64 (`.b64`) di dalam arsip `encoded.zip`.
+This project uses PRIMO ARM Miner with a Bash-based management system. Program files are stored in Base64 (`.b64`) format inside the `encoded.zip` archive.
 
-## 1. Persyaratan Sistem
+## 1. System Requirements
 
-| Komponen | Persyaratan |
+| Component | Requirement |
 |---|---|
-| Perangkat | STB ARM64 |
-| Sistem Operasi | Armbian / Debian |
-| Arsitektur | aarch64 |
-| Koneksi | Internet |
-| Hak Akses | Root |
+| Device | ARM64 STB |
+| Operating System | Armbian / Debian |
+| Architecture | aarch64 |
+| Connection | Internet |
+| Privileges | Root |
 | Miner | PRIMO ARM Miner |
-| Algoritma | VerusHash |
+| Algorithm | VerusHash |
 
-Periksa arsitektur perangkat:
+Check the device architecture:
 
 ```bash
 uname -m
 ```
 
-Jika hasilnya `aarch64`, berarti perangkat menggunakan arsitektur ARM64.
+If the output is `aarch64`, the device uses the ARM64 architecture.
 
-## 2. Persiapan Sistem
+## 2. System Preparation
 
-### Langkah 1 — Update dan Upgrade
+### Step 1 — Update and Upgrade
 
 ```bash
 apt update && apt upgrade -y
 ```
 
-**Keterangan:**
-- `apt update`: Memperbarui daftar paket.
-- `apt upgrade -y`: Memperbarui paket sistem.
-- `-y`: Menyetujui proses secara otomatis.
+**Notes:**
+- `apt update`: Updates the package list.
+- `apt upgrade -y`: Upgrades system packages.
+- `-y`: Automatically confirms prompts during the process.
 
-### Langkah 2 — Instal Paket Pendukung
+### Step 2 — Install Required Packages
 
 ```bash
 apt install git curl wget nano bash coreutils unzip -y
 ```
 
-**Keterangan:**
+**Notes:**
 
-| Paket | Fungsi |
+| Package | Function |
 |---|---|
-| git | Mengunduh repository GitHub |
-| curl | Mengakses data melalui internet |
-| wget | Mengunduh file |
-| nano | Mengedit file |
-| bash | Menjalankan skrip |
-| coreutils | Menyediakan perintah dasar Linux |
-| unzip | Mengekstrak file ZIP |
+| git | Clones the GitHub repository |
+| curl | Fetches data over the internet |
+| wget | Downloads files |
+| nano | Edits files |
+| bash | Runs scripts |
+| coreutils | Provides basic Linux utilities |
+| unzip | Extracts ZIP archives |
 
-## 3. Mengunduh PRIMOLAB
+## 3. Downloading PRIMOLAB
 
-### Langkah 3 — Clone Repository GitHub
+### Step 3 — Clone the GitHub Repository
 
 ```bash
-git clone https://github.com/andiprasetyooo923-commits/primolab-stb.git && cd primolab-stb
+git clone [https://github.com/andiprasetyooo923-commits/primolab-stb.git](https://github.com/andiprasetyooo923-commits/primolab-stb.git) && cd primolab-stb
 ```
 
-Perintah ini mengunduh seluruh file proyek dari GitHub ke folder `primolab-stb`.
+This command downloads all project files from GitHub into the `primolab-stb` folder.
 
-### Langkah 4 — Masuk ke Folder Proyek
+### Step 4 — Enter the Project Folder
 
 ```bash
 cd primolab-stb
 ```
 
-Periksa file proyek:
+Check the project files:
 
 ```bash
 ls -lah
 ```
 
-## 4. Ekstraksi File Encoding
+## 4. Extracting Encoded Files
 
-### Langkah 5 — Ekstrak encoded.zip
+### Step 5 — Extract encoded.zip
 
 ```bash
 unzip -o encoded.zip
 ```
 
-Perintah ini mengekstrak file encoding ke folder `encoded`.
+This command extracts the encoded files into the `encoded` folder.
 
-Struktur folder:
+Folder structure:
 
 ```text
 primolab-stb/
@@ -106,156 +106,156 @@ primolab-stb/
     └── verify.b64
 ```
 
-### Langkah 6 — Siapkan Direktori Encoding
+### Step 6 — Prepare the Encoding Directory
 
 ```bash
 mkdir -p /opt/primolab/encoded
 cp -fv encoded/*.b64 /opt/primolab/encoded/
 ```
 
-**Keterangan:**
-- `mkdir -p`: Membuat direktori encoding.
-- `cp -fv`: Menyalin seluruh file `.b64`.
-- Lokasi tujuan: `/opt/primolab/encoded/`.
+**Notes:**
+- `mkdir -p`: Creates the encoding directory.
+- `cp -fv`: Copies all `.b64` files.
+- Destination path: `/opt/primolab/encoded/`.
 
-**PENTING:** Langkah ini wajib dilakukan sebelum instalasi pada versi saat ini karena program membaca file encoding dari direktori tersebut.
+**IMPORTANT:** This step is required before installation in the current version because the program reads the encoded files from that directory.
 
-Periksa hasil:
+Check the result:
 
 ```bash
 ls -lh /opt/primolab/encoded/
 ```
 
-Pastikan `start.b64` dan file lainnya tersedia.
+Make sure `start.b64` and the other files are present.
 
-## 5. Memberikan Izin Eksekusi
+## 5. Setting Execute Permissions
 
-### Langkah 7 — Aktifkan Izin File Skrip
+### Step 7 — Enable Permissions on Script Files
 
 ```bash
 chmod +x install.sh manager.sh start.sh stop.sh detect.sh check-compat.sh monitoring.sh verify.sh primolab.sh
 ```
 
-**Keterangan:**
+**Notes:**
 
-Perintah `chmod +x` memberikan izin eksekusi kepada seluruh file skrip PRIMOLAB.
+The `chmod +x` command grants execute permission to all PRIMOLAB script files.
 
-Setelah izin diberikan, skrip dapat dijalankan langsung menggunakan `./nama-file.sh` tanpa mengetik `bash` di depannya.
+Once permissions are set, scripts can be run directly using `./script-name.sh` without typing `bash` in front of them.
 
-## 6. Instalasi PRIMOLAB
+## 6. Installing PRIMOLAB
 
-### Langkah 8 — Jalankan Installer
+### Step 8 — Run the Installer
 
 ```bash
 ./install.sh
 ```
 
-**Keterangan:**
+**Notes:**
 
-Menjalankan proses instalasi PRIMOLAB sesuai fungsi yang tersedia di dalam installer.
+Runs the PRIMOLAB installation process according to the functions in the installer.
 
-Tunggu sampai proses instalasi selesai.
+Wait until the installation completes.
 
-### Langkah 9 — Jalankan Manager
+### Step 9 — Run the Manager
 
 ```bash
 ./manager.sh
 ```
 
-**Keterangan:**
+**Notes:**
 
-Membuka menu utama PRIMOLAB untuk mengelola aktivitas miner.
+Opens the main PRIMOLAB menu to manage miner activity.
 
-Ikuti pilihan menu yang tersedia.
+Follow the available menu options.
 
-## 7. Perintah Pengelolaan Miner
+## 7. Miner Management Commands
 
-| Perintah | Fungsi |
+| Command | Function |
 |---|---|
-| `./manager.sh` | Membuka menu utama |
-| `./start.sh` | Menjalankan miner |
-| `./stop.sh` | Menghentikan miner |
-| `./detect.sh` | Mendeteksi informasi sistem |
-| `./check-compat.sh` | Memeriksa kompatibilitas |
-| `./monitoring.sh` | Menjalankan monitoring |
-| `./verify.sh` | Menjalankan verifikasi |
-| `./primolab.sh` | Menjalankan program utama |
+| `./manager.sh` | Opens the main menu |
+| `./start.sh` | Starts the miner |
+| `./stop.sh` | Stops the miner |
+| `./detect.sh` | Detects system information |
+| `./check-compat.sh` | Checks compatibility |
+| `./monitoring.sh` | Starts monitoring |
+| `./verify.sh` | Runs verification |
+| `./primolab.sh` | Runs the main program |
 
-**Rekomendasi:** Gunakan `./manager.sh` sebagai cara utama untuk mengoperasikan PRIMOLAB.
+**Recommendation:** Use `./manager.sh` as the primary way to operate PRIMOLAB.
 
-## 8. Konfigurasi Miner
+## 8. Miner Configuration
 
-Lokasi konfigurasi:
+Configuration path:
 
 ```text
 /opt/primolab/config.json
 ```
 
-File konfigurasi digunakan untuk menyimpan pengaturan miner sesuai fitur yang tersedia, seperti:
+The configuration file stores miner settings according to available features, such as:
 
 - Wallet address.
 - Worker name.
-- Pool mining.
-- Pengaturan koneksi.
+- Mining pool.
+- Connection settings.
 
-### Pilihan Pool
+### Pool Options
 
-| Nama Pool | Server |
+| Pool Name | Server |
 |---|---|
 | Luckpool Asia | ap.luckpool.net:3960 |
 | Vipor Asia | sg.vipor.net:5040 |
-| Custom Pool | Pengaturan manual |
+| Custom Pool | Manual configuration |
 
-Pastikan alamat wallet dan pengaturan pool sudah benar sebelum memulai mining.
+Make sure your wallet address and pool settings are correct before starting to mine.
 
-## 9. Struktur Direktori Instalasi
+## 9. Installation Directory Structure
 
-### Folder Proyek
+### Project Folder
 
 ```text
 /root/primolab-stb/
 ```
 
-Berisi README, installer, manager, skrip pendukung, dan arsip encoding.
+Contains the README, installer, manager, helper scripts, and encoding archive.
 
-### Folder Instalasi
+### Installation Folder
 
 ```text
 /opt/primolab/
 ```
 
-Merupakan direktori instalasi PRIMOLAB.
+The PRIMOLAB installation directory.
 
-### Folder Encoding
+### Encoding Folder
 
 ```text
 /opt/primolab/encoded/
 ```
 
-Tempat penyimpanan seluruh file `.b64` yang dibutuhkan program.
+Stores all `.b64` files required by the program.
 
-### File Konfigurasi
+### Configuration File
 
 ```text
 /opt/primolab/config.json
 ```
 
-Tempat penyimpanan konfigurasi miner.
+Stores the miner configuration.
 
 ## 10. Troubleshooting
 
 ### Error: start.b64 No such file or directory
 
-Contoh pesan:
+Example message:
 
 ```text
 base64: /opt/primolab/encoded/start.b64:
 No such file or directory
 ```
 
-**Penyebab:** File encoding belum diekstrak atau belum disalin ke direktori instalasi.
+**Cause:** The encoded files have not been extracted or copied to the installation directory.
 
-**Solusi:**
+**Solution:**
 
 ```bash
 cd /root/primolab-stb
@@ -269,30 +269,30 @@ cp -fv encoded/*.b64 /opt/primolab/encoded/
 
 ### Error: Permission Denied
 
-**Penyebab:** File skrip belum memiliki izin eksekusi.
+**Cause:** The script files do not have execute permission.
 
-**Solusi:**
+**Solution:**
 
 ```bash
 chmod +x install.sh manager.sh start.sh stop.sh detect.sh check-compat.sh monitoring.sh verify.sh primolab.sh
 ```
 
-### Error: encoded.zip Tidak Ditemukan
+### Error: encoded.zip Not Found
 
-**Penyebab:** Terminal tidak berada di folder proyek atau file ZIP tidak tersedia.
+**Cause:** The terminal is not inside the project folder or the ZIP file is missing.
 
-**Solusi:**
+**Solution:**
 
 ```bash
 cd /root/primolab-stb
 ls -lh encoded.zip
 ```
 
-## 11. Lisensi
+## 11. License
 
 MIT License.
 
-## 12. Pengembang
+## 12. Developer
 
 **Project:** PRIMOLAB Verus ARM Miner
 
@@ -306,4 +306,4 @@ https://github.com/andiprasetyooo923-commits/verus-mining-andiencoe
 
 **PRIMOLAB — Verus ARM Mining Project**
 
-Developed for STB ARM64 / Armbian / Debian.
+Developed for ARM64 STB / Armbian / Debian.
