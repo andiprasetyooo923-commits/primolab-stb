@@ -69,7 +69,7 @@ Perintah ini mengunduh seluruh file proyek dari GitHub ke folder `primolab-stb`.
 ### Langkah 4 — Masuk ke Folder Proyek
 
 ```bash
-cd /root/primolab-stb
+cd primolab-stb
 ```
 
 Periksa file proyek:
