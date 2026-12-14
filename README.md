@@ -61,7 +61,7 @@ apt install git curl wget nano bash coreutils unzip -y
 ### Langkah 3 — Clone Repository GitHub
 
 ```bash
-git clone https://github.com/andiprasetyooo923-commits/verus-mining-andiencoe.git primolab-stb
+git clone https://github.com/andiprasetyooo923-commits/primolab-stb.git
 ```
 
 Perintah ini mengunduh seluruh file proyek dari GitHub ke folder `primolab-stb`.
