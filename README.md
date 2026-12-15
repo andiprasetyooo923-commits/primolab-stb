@@ -20,79 +20,117 @@
 
 * Check architecture:
 
-    uname -m
+```bash
+uname -m
+```
 
 * Update & install packages:
 
-    apt update && apt upgrade -y
-    apt install git curl wget nano bash coreutils unzip -y
+```bash
+apt update && apt upgrade -y
+apt install git curl wget nano bash coreutils unzip -y
+```
 
 * Clone repository:
 
-    cd ~ && git clone https://github.com/andiprasetyooo923-commits/primolab-stb.git && cd primolab-stb
+```bash
+cd ~ && git clone [https://github.com/andiprasetyooo923-commits/primolab-stb.git](https://github.com/andiprasetyooo923-commits/primolab-stb.git) && cd primolab-stb
+```
 
 * Prepare package archive:
 
-    unzip -o encoded.zip
-    mkdir -p /opt/primolab/encoded
-    cp -fv encoded/*.b64 /opt/primolab/encoded/
-    ls -lh /opt/primolab/encoded/
+```bash
+unzip -o encoded.zip
+mkdir -p /opt/primolab/encoded
+cp -fv encoded/*.b64 /opt/primolab/encoded/
+ls -lh /opt/primolab/encoded/
+```
 
 * Set executable permissions:
 
-    chmod +x install.sh manager.sh start.sh stop.sh detect.sh check-compat.sh monitoring.sh verify.sh primolab.sh
+```bash
+chmod +x install.sh manager.sh start.sh stop.sh detect.sh check-compat.sh monitoring.sh verify.sh primolab.sh
+```
 
 * Run installer & manager:
 
-    ./install.sh
-    ./manager.sh
+```bash
+./install.sh
+./manager.sh
+```
 
 ---
 
-## 3. Auto-Run on Boot (`systemd`)
+## 3. Enable Auto-Run on Boot (Optional)
 
-* Create service `/etc/systemd/system/primolab-stb.service`:
+*(Complete **Setup & Execution** first before enabling Auto-Run)*
 
-    cat <<'EOF' > /etc/systemd/system/primolab-stb.service
-    [Unit]
-    Description=Primolab STB Auto Run
-    After=network-online.target
-    Wants=network-online.target
+* **Step 1 — Create Systemd Service:**
 
-    [Service]
-    Type=oneshot
-    User=root
-    WorkingDirectory=/root/primolab-stb
-    ExecStart=/bin/bash -c 'printf "1\n" | /root/primolab-stb/manager.sh'
-    RemainAfterExit=yes
+```bash
+cat <<'EOF' > /etc/systemd/system/primolab-stb.service
+[Unit]
+Description=Primolab STB Auto Run
+After=network-online.target
+Wants=network-online.target
 
-    [Install]
-    WantedBy=multi-user.target
-    EOF
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/root/primolab-stb
+ExecStart=/bin/bash -c 'printf "1\n" | /root/primolab-stb/manager.sh'
+RemainAfterExit=yes
 
-* Enable & verify service:
+[Install]
+WantedBy=multi-user.target
+EOF
+```
 
-    systemctl daemon-reload
-    systemctl enable primolab-stb.service
-    systemctl start primolab-stb.service
-    systemctl status primolab-stb.service
-    journalctl -u primolab-stb.service -n 40 --no-pager
+* **Step 2 — Enable & Start Service:**
+
+```bash
+systemctl daemon-reload
+systemctl enable primolab-stb.service
+systemctl start primolab-stb.service
+```
+
+* **Step 3 — Check Service Status & Logs:**
+
+```bash
+systemctl status primolab-stb.service
+journalctl -u primolab-stb.service -n 40 --no-pager
+```
 
 ---
 
-## 4. eMMC Installation (Optional)
+## 4. Disable Auto-Run
+
+```bash
+systemctl stop primolab-stb.service
+systemctl disable primolab-stb.service
+rm -f /etc/systemd/system/primolab-stb.service
+systemctl daemon-reload
+```
+
+---
+
+## 5. eMMC Installation (Optional)
 
 * Write system to internal eMMC (match STB/DTB):
 
-    armbian-install
+```bash
+armbian-install
+```
 
 * Power off, remove external media, and reboot:
 
-    poweroff
+```bash
+poweroff
+```
 
 ---
 
-## 5. Commands & Paths
+## 6. Commands & Paths
 
 * `./manager.sh`
 * `./start.sh`
@@ -112,7 +150,7 @@
 
 ---
 
-## 6. Checks & Info
+## 7. Checks & Info
 
 * Missing files in `/opt/primolab/encoded/`: re-run `unzip -o encoded.zip` and `cp -fv encoded/*.b64 /opt/primolab/encoded/`
 * Permission issue: re-run `chmod +x` on `.sh` files
