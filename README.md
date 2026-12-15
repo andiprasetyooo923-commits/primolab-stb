@@ -34,7 +34,7 @@ apt install git curl wget nano bash coreutils unzip -y
 * Clone repository:
 
 ```bash
-cd ~ && git clone https://github.com/andiprasetyooo923-commits/primolab-stb.git && cd primolab-stb
+git clone https://github.com/andiprasetyooo923-commits/primolab-stb.git && cd primolab-stb
 ```
 
 * Prepare package archive:
