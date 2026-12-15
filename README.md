@@ -342,8 +342,7 @@ MIT License.
 
 **GitHub Repository:**
 
-https://github.com/andiprasetyooo923-commits/verus-mining-andiencoe
-
+https://github.com/andiprasetyooo923-commits/primolab-stb.git
 ---
 
 **PRIMOLAB — Verus ARM Mining Project**
