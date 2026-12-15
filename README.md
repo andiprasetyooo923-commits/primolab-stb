@@ -121,4 +121,4 @@
 * **License:** MIT
 * **Project:** PRIMOLAB Verus ARM Miner
 * **Developer:** ANDI ENCOE
-* **GitHub:** https://github.com/andiprasetyooo923-commits/verus-mining-andiencoe
+* **GitHub:** https://github.com/andiprasetyooo923-commits/primolab-stb.git
